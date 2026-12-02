@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Velonix Network | Topluluk Destekli Yeni Nesil Puan Ekosistemi</title>
+
+    <!-- Google AdSense & ads.txt Doğrulama -->
+    <!-- ads.txt: google.com, pub-9621877777104245, DIRECT, f08c47fec0942fa0 -->
+    <meta name="google-adsense-account" content="ca-pub-9621877777104245">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9621877777104245"
+         crossorigin="anonymous"></script>
+    <!-- Tarayıcı Sekme İkonu (Favicon) -->
+    <link rel="icon" type="image/jpeg" href="Gemini_Generated_Image_39yz2239yz2239yz_3.jpg">
+    <link rel="apple-touch-icon" href="Gemini_Generated_Image_39yz2239yz2239yz_3.jpg">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Space Grotesk -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        cosmic: {
+                            950: '#05030d',
+                            900: '#070412',
+                            800: '#0e0824',
+                            700: '#160d38',
+                        },
+                        neon: {
+                            purple: '#9d4edd',
+                            violet: '#7b2cbf',
+                            glow: '#c77dff',
+                            light: '#e0aaff',
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                        'spin-slow': 'spin 18s linear infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-12px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #070412;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* Özel Kaydırma Çubuğu */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #070412;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #7b2cbf, #c77dff);
+            border-radius: 9999px;
+        }
+
+        /* Glassmorphism Kart Efektleri */
+        .glass-card {
+            background: rgba(14, 8, 36, 0.65);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(199, 125, 255, 0.18);
+            box-shadow: 0 8px 32px 0 rgba(7, 4, 18, 0.7);
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-card:hover {
+            border-color: rgba(199, 125, 255, 0.48);
+            box-shadow: 0 12px 40px -5px rgba(157, 78, 221, 0.32);
+            transform: translateY(-4px);
+        }
+
+        /* Neon Parlama ve Gradient Efektleri */
+        .neon-text-gradient {
+            background: linear-gradient(135deg, #ffffff 15%, #e0aaff 55%, #9d4edd 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .neon-btn {
+            background: linear-gradient(135deg, #7b2cbf 0%, #9d4edd 50%, #c77dff 100%);
+            box-shadow: 0 0 25px rgba(157, 78, 221, 0.5);
+            transition: all 0.3s ease;
+        }
+
+        .neon-btn:hover {
+            box-shadow: 0 0 38px rgba(199, 125, 255, 0.85);
+            transform: translateY(-2px);
+        }
+
+        .logo-glow {
+            box-shadow: 0 0 35px rgba(157, 78, 221, 0.65), inset 0 0 20px rgba(199, 125, 255, 0.4);
+        }
+
+        /* Dairesel Logo Kırpma (Dış beyaz köşeleri temizler) */
+        .velonix-logo-crop {
+            border-radius: 50%;
+            object-fit: cover;
+            transform: scale(1.08);
+        }
+
+        /* Arka Plan Canvas */
+        #network-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* SSS Akordeon Geçişleri */
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease;
+            opacity: 0;
+        }
+        .faq-item.active .faq-answer {
+            max-height: 260px;
+            opacity: 1;
+        }
+        .faq-item.active .faq-icon {
+            transform: rotate(180deg);
+        }
+
+        /* Bölüm Açılış Animasyonu */
+        @keyframes sectionReveal {
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .section-reveal {
+            animation: sectionReveal 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-neon-purple selection:text-white">
+
+    <!-- Etkileşimli HTML5 Neural / Blockchain Node Canvas Arka Planı -->
+    <canvas id="network-canvas"></canvas>
+
+    <!-- Arka Plan Ortam Işıkları -->
+    <div class="fixed top-[-10%] left-[-10%] w-[45vw] h-[45vw] rounded-full bg-neon-violet/20 blur-[140px] pointer-events-none z-0"></div>
+    <div class="fixed bottom-[-10%] right-[-10%] w-[40vw] h-[40vw] rounded-full bg-neon-purple/15 blur-[140px] pointer-events-none z-0"></div>
+
+    <!-- Özel Bildirim (Toast) Alanı -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-3 pointer-events-none"></div>
+
+    <!-- Üst Navigasyon Çubuğu (Header / Navbar) -->
+    <header class="sticky top-0 z-40 backdrop-blur-xl bg-cosmic-900/75 border-b border-neon-purple/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo ve Marka Adı -->
+                <a href="#ana-sayfa" onclick="openSection('ana-sayfa', event)" class="flex items-center gap-3.5 group">
+                    <div class="relative w-12 h-12 rounded-full overflow-hidden border-2 border-neon-glow logo-glow bg-cosmic-950 transition-transform duration-300 group-hover:scale-105">
+                        <img src="Gemini_Generated_Image_39yz2239yz2239yz_3.jpg" alt="Velonix Network Logo" class="w-full h-full velonix-logo-crop" onerror="this.src='https://placehold.co/100x100/160d38/c77dff?text=VLX'">
+                    </div>
+                    <div>
+                        <span class="font-display font-bold text-xl tracking-wider text-white block leading-none">VELONIX</span>
+                        <span class="text-[11px] font-medium tracking-[0.28em] text-neon-glow uppercase block mt-1">NETWORK</span>
+                    </div>
+                </a>
+
+                <!-- Masaüstü Menü Linkleri (Tümü Doğrudan URL Hash Linkli) -->
+                <nav class="hidden md:flex items-center gap-5 text-sm font-medium text-gray-300">
+                    <a href="#ana-sayfa" data-nav="ana-sayfa" onclick="openSection('ana-sayfa', event)" class="nav-tab-btn text-neon-glow font-semibold transition-colors cursor-pointer">Ana Sayfa</a>
+                    <a href="#hakkinda" data-nav="hakkinda" onclick="openSection('hakkinda', event)" class="nav-tab-btn hover:text-neon-glow transition-colors cursor-pointer">Hakkında & Ekosistem</a>
+                    <a href="#puan-modeli" data-nav="puan-modeli" onclick="openSection('puan-modeli', event)" class="nav-tab-btn hover:text-neon-glow transition-colors cursor-pointer">Puan & Dağıtım</a>
+                    <a href="#yol-haritasi" data-nav="yol-haritasi" onclick="openSection('yol-haritasi', event)" class="nav-tab-btn hover:text-neon-glow transition-colors cursor-pointer">Yol Haritası</a>
+                    <a href="#sss" data-nav="sss" onclick="openSection('sss', event)" class="nav-tab-btn hover:text-neon-glow transition-colors cursor-pointer">SSS</a>
+                    <a href="#politikalar" data-nav="politikalar" onclick="openSection('politikalar', event)" class="nav-tab-btn group relative px-4 py-2 rounded-full bg-gradient-to-r from-neon-violet/30 via-neon-purple/25 to-cosmic-800 hover:from-neon-violet/50 hover:to-neon-purple/40 border border-neon-glow/45 hover:border-neon-glow text-white shadow-[0_0_20px_rgba(157,78,221,0.25)] hover:shadow-[0_0_28px_rgba(199,125,255,0.5)] transition-all duration-300 cursor-pointer flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-neon-glow animate-pulse"></span>
+                        <i class="fa-solid fa-shield-halved text-neon-light text-xs group-hover:scale-110 transition-transform"></i>
+                        <span class="font-semibold tracking-wide">Politikalar & Yasal</span>
+                    </a>
+                </nav>
+
+                <!-- Sağ Taraf: Mobil Menü Butonu -->
+                <div class="flex items-center gap-3">
+                    <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="md:hidden p-2.5 rounded-xl bg-cosmic-800 border border-neon-purple/30 text-gray-200 hover:text-white">
+                        <i class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobil Açılır Menü -->
+        <div id="mobile-menu" class="hidden md:hidden bg-cosmic-900/95 backdrop-blur-2xl border-b border-neon-purple/25 px-4 pt-3 pb-6 space-y-2">
+            <a href="#ana-sayfa" data-nav="ana-sayfa" onclick="openSection('ana-sayfa', event); toggleMobileMenu();" class="nav-tab-btn w-full text-left block px-4 py-3 rounded-xl text-neon-glow bg-neon-purple/15 font-medium">Ana Sayfa</a>
+            <a href="#hakkinda" data-nav="hakkinda" onclick="openSection('hakkinda', event); toggleMobileMenu();" class="nav-tab-btn w-full text-left block px-4 py-3 rounded-xl text-gray-200 hover:bg-neon-purple/20 hover:text-white font-medium">Hakkında & Ekosistem</a>
+            <a href="#puan-modeli" data-nav="puan-modeli" onclick="openSection('puan-modeli', event); toggleMobileMenu();" class="nav-tab-btn w-full text-left block px-4 py-3 rounded-xl text-gray-200 hover:bg-neon-purple/20 hover:text-white font-medium">Puan & Dağıtım</a>
+            <a href="#yol-haritasi" data-nav="yol-haritasi" onclick="openSection('yol-haritasi', event); toggleMobileMenu();" class="nav-tab-btn w-full text-left block px-4 py-3 rounded-xl text-gray-200 hover:bg-neon-purple/20 hover:text-white font-medium">Yol Haritası</a>
+            <a href="#sss" data-nav="sss" onclick="openSection('sss', event); toggleMobileMenu();" class="nav-tab-btn w-full text-left block px-4 py-3 rounded-xl text-gray-200 hover:bg-neon-purple/20 hover:text-white font-medium">Sıkça Sorulan Sorular</a>
+            <a href="#politikalar" data-nav="politikalar" onclick="openSection('politikalar', event); toggleMobileMenu();" class="nav-tab-btn w-full text-left flex items-center justify-between px-4 py-3 rounded-xl text-white bg-gradient-to-r from-neon-violet/35 to-neon-purple/20 border border-neon-glow/40 font-semibold">
+                <span class="flex items-center gap-2.5"><i class="fa-solid fa-shield-halved text-neon-glow"></i>Politikalar & Yasal</span>
+                <i class="fa-solid fa-chevron-right text-xs text-neon-light"></i>
+            </a>
+        </div>
+    </header>
+
+    <main class="relative z-10 min-h-[calc(100vh-11rem)] flex flex-col justify-center">
+        <!-- HERO BÖLÜMÜ (Ana Sayfa Giriş Yazısı & Logo Vitrini) -->
+        <section id="ana-sayfa" class="w-full py-12 lg:py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Sol Kolon: Ana Sayfa Giriş Yazısı & Google Play Store İndirme Butonu -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-neon-purple/15 border border-neon-glow/35 text-xs font-semibold tracking-wider uppercase text-neon-light">
+                        <span class="w-2 h-2 rounded-full bg-neon-glow animate-pulse"></span>
+                        <span>Topluluk Destekli Yeni Nesil Puan Ekosistemi</span>
+                    </div>
+
+                    <h1 class="font-display text-3xl sm:text-5xl lg:text-[3.25rem] font-bold leading-tight text-white">
+                        Dijital Katılımını Değere Dönüştür: <span class="neon-text-gradient">Velonix Network</span>
+                    </h1>
+
+                    <p class="text-gray-300 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                        Velonix Network, karmaşık teknik donanımlara veya yüksek maliyetlere ihtiyaç duymadan herkesin eşit şartlarda dahil olabileceği topluluk odaklı bir bulut puan ekosistemidir. Günlük etkileşimleriniz, sosyal görevleriniz ve topluluk katkılarınız şeffaf bir sistemle VLX Puana dönüşür.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="https://play.google.com/store/apps/details?id=com.velonix.network" target="_blank" rel="noopener noreferrer" onclick="handlePlayStoreClick(event)" class="group w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-cosmic-950/90 hover:bg-cosmic-800 border border-neon-glow/55 hover:border-neon-glow shadow-[0_0_25px_rgba(157,78,221,0.35)] hover:shadow-[0_0_35px_rgba(199,125,255,0.65)] transition-all duration-300 flex items-center justify-center sm:justify-start gap-4 hover:-translate-y-0.5">
+                            <!-- Çok Renkli Google Play SVG Logosu -->
+                            <svg class="w-9 h-9 shrink-0 transition-transform duration-300 group-hover:scale-110" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+                                <path fill="#4285F4" d="M325.3 234.3L104.6 13l280.8 161.2-60.1 60.1z"/>
+                                <path fill="#34A853" d="M47 0C34 6.8 25.3 19.2 25.3 35.3v441.3c0 16.1 8.7 28.5 21.7 35.3l256.6-256L47 0z"/>
+                                <path fill="#FBBC05" d="M472.2 225.6l-58.9-34.1-65.7 64.5 65.7 64.5 60.1-34.1c18-14.3 18-46.5-1.2-60.8z"/>
+                                <path fill="#EA4335" d="M104.6 499l280.8-161.2-60.1-60.1L104.6 499z"/>
+                            </svg>
+                            <div class="text-left leading-tight">
+                                <span class="block text-[10px] font-semibold tracking-wider uppercase text-neon-light/90">Google Play'den</span>
+                                <span class="block font-display text-base sm:text-lg font-bold text-white tracking-wide">HEMEN İNDİR</span>
+                            </div>
+                        </a>
+
+                        <a href="#hakkinda" onclick="openSection('hakkinda', event)" class="w-full sm:w-auto px-6 py-4 rounded-2xl glass-card border border-neon-purple/35 hover:border-neon-glow text-sm font-semibold text-white flex items-center justify-center gap-2.5 cursor-pointer">
+                            <span>Nasıl Çalışır?</span>
+                            <i class="fa-solid fa-arrow-right text-neon-glow text-xs"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Sağ Kolon: Parlayan Kozmik Logo Vitrini -->
+                <div class="lg:col-span-5 flex justify-center items-center relative">
+                    <!-- Dönen Enerji Halkaları -->
+                    <div class="absolute w-72 h-72 sm:w-96 sm:h-96 rounded-full border border-dashed border-neon-glow/35 animate-spin-slow"></div>
+                    <div class="absolute w-64 h-64 sm:w-80 sm:h-80 rounded-full border border-neon-purple/30 animate-pulse-slow"></div>
+                    
+                    <!-- Ana Logo Çerçevesi -->
+                    <div class="relative w-64 h-64 sm:w-80 sm:h-80 rounded-full p-1.5 bg-gradient-to-tr from-neon-violet via-neon-glow to-white/80 logo-glow animate-float">
+                        <div class="w-full h-full rounded-full overflow-hidden bg-cosmic-950 relative">
+                            <img src="Gemini_Generated_Image_39yz2239yz2239yz_3.jpg" alt="Velonix Network Resmi Logosu" class="w-full h-full velonix-logo-crop" style="border-radius: 50%; object-fit: cover; transform: scale(1.06);" onerror="this.src='https://placehold.co/400x400/0e0824/c77dff?text=VELONIX+NETWORK'">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- KULLANICILAR İÇİN TANITIM MAKALESİ -->
+            <article class="mt-16 glass-card rounded-3xl p-6 sm:p-10 border border-neon-purple/30">
+                <div class="flex flex-wrap items-center justify-between gap-3 pb-5 mb-6 border-b border-neon-purple/20">
+                    <div class="flex items-center gap-3">
+                        <span class="w-9 h-9 rounded-xl bg-neon-purple/25 border border-neon-glow/40 flex items-center justify-center text-neon-glow">
+                            <i class="fa-solid fa-book-open"></i>
+                        </span>
+                        <div>
+                            <span class="text-[11px] font-bold tracking-widest uppercase text-neon-glow block">Başlangıç Rehberi</span>
+                            <h2 class="font-display text-xl sm:text-2xl font-bold text-white">Velonix Network Nedir ve Kullanıcılara Neler Sunar?</h2>
+                        </div>
+                    </div>
+                    <span class="text-xs text-gray-400 bg-cosmic-900/80 px-3 py-1.5 rounded-xl border border-neon-purple/20">1 Puan = 1 VELONIX</span>
+                </div>
+
+                <div class="space-y-4 text-sm sm:text-base text-gray-300 leading-relaxed">
+                    <p>
+                        Günümüzde dijital platformların büyük bir bölümü kullanıcıların zamanını ve etkileşimini tek taraflı tüketirken, <strong class="text-white">Velonix Network</strong> bu yaklaşımı tamamen değiştirerek topluluk katkısını merkeze alan adil bir ödül deneyimi sunar. Uygulamayı telefonunuza indirip ücretsiz hesabınızı oluşturduğunuz andan itibaren, hiçbir karmaşık ayar yapmadan ekosistemin aktif bir parçası haline gelirsiniz.
+                    </p>
+                    <p>
+                        Velonix Network altyapısı, cihazınızın bataryasını tüketen veya işlemcinizi yoran arka plan madenciliği yerine <strong class="text-neon-light">bulut tabanlı puan ve sadakat modeli</strong> üzerine inşa edilmiştir. Günlük giriş seanslarınızı başlatarak, topluluk görevlerini tamamlayarak ve davet bağlantınızla arkadaşlarınızı ağa dahil ederek düzenli şekilde <strong class="text-white">VLX Puan</strong> biriktirebilirsiniz. Toplam <strong class="text-white">500.000.000 VLX</strong> sabit arzın tam <strong class="text-neon-glow">%50'lik (250.000.000 VLX)</strong> bölümünün doğrudan aktif kullanıcı havuzuna ayrılmış olması, ekosistemin büyüdükçe topluluğuyla birlikte değer üretmesini sağlar.
+                    </p>
+                </div>
+
+                <!-- 3 Adımda Başlangıç Özeti -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-8 pt-6 border-t border-neon-purple/20">
+                    <div class="p-4 rounded-2xl bg-cosmic-900/75 border border-neon-purple/20">
+                        <div class="text-xs font-bold text-neon-glow uppercase tracking-wider mb-1">01 • Ücretsiz Katıl</div>
+                        <h3 class="font-display font-bold text-white text-base mb-1.5">Uygulamayı İndir & Hesap Aç</h3>
+                        <p class="text-xs text-gray-300 leading-relaxed">Google Play üzerinden Velonix Network uygulamasını indirin ve saniyeler içinde güvenli profilinizi oluşturun.</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-cosmic-900/75 border border-neon-purple/20">
+                        <div class="text-xs font-bold text-neon-glow uppercase tracking-wider mb-1">02 • Aktif Kal</div>
+                        <h3 class="font-display font-bold text-white text-base mb-1.5">Günlük Puan & Görevleri Topla</h3>
+                        <p class="text-xs text-gray-300 leading-relaxed">Cihazınızı yormayan bulut seanslarını başlatın, topluluk etkinliklerine katılarak VLX Puan bakiyenizi büyütün.</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-cosmic-900/75 border border-neon-purple/20">
+                        <div class="text-xs font-bold text-neon-glow uppercase tracking-wider mb-1">03 • Birlikte Büyü</div>
+                        <h3 class="font-display font-bold text-white text-base mb-1.5">Takımını Kur & Yönetişime Katıl</h3>
+                        <p class="text-xs text-gray-300 leading-relaxed">Arkadaşlarınızı davet ederek referans çarpanlarından yararlanın ve ekosistem kararlarında söz sahibi olun.</p>
+                    </div>
+                </div>
+            </article>
+        </section>
+    </main>
+
+    <!-- İLGİLİ BUTONLARA / LİNKLERE TIKLANDIĞINDA AÇILAN MERKEZİ İÇERİK PANELİ (MODAL) -->
+    <div id="section-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-cosmic-950/85 backdrop-blur-xl p-4 sm:p-6 lg:p-10">
+        <div class="min-h-full flex items-start justify-center">
+            <div class="relative w-full max-w-6xl glass-card rounded-3xl border border-neon-glow/40 p-5 sm:p-8 lg:p-10 my-4 shadow-[0_0_60px_rgba(157,78,221,0.35)]">
+                <!-- Modal Üst Kapatma Çubuğu -->
+                <div class="flex items-center justify-between gap-4 pb-5 mb-6 border-b border-neon-purple/25">
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-full overflow-hidden border border-neon-glow bg-cosmic-950">
+                            <img src="Gemini_Generated_Image_39yz2239yz2239yz_3.jpg" alt="Velonix" class="w-full h-full velonix-logo-crop" onerror="this.src='https://placehold.co/80x80/160d38/c77dff?text=V'">
+                        </div>
+                        <span id="modal-section-badge" class="text-xs font-bold tracking-widest uppercase text-neon-glow">VELONIX NETWORK</span>
+                    </div>
+                    <button type="button" onclick="openSection('ana-sayfa')" class="px-4 py-2 rounded-xl bg-cosmic-800 hover:bg-neon-purple/30 border border-neon-purple/40 hover:border-neon-glow text-xs sm:text-sm font-semibold text-white flex items-center gap-2 transition cursor-pointer">
+                        <i class="fa-solid fa-xmark"></i>
+                        <span>Kapat</span>
+                    </button>
+                </div>
+
+                <!-- 1. HAKKINDA & EKOSİSTEM BÖLÜMÜ -->
+                <section id="hakkinda" data-content-section class="hidden">
+                    <div class="text-center max-w-3xl mx-auto mb-10">
+                        <span class="text-xs font-bold tracking-widest uppercase text-neon-glow bg-neon-purple/15 px-3.5 py-1.5 rounded-full border border-neon-purple/30">Hakkında & Ekosistem</span>
+                        <h2 class="font-display text-3xl sm:text-4xl font-bold mt-4 text-white">Velonix Network Nasıl Çalışır?</h2>
+                        <p class="text-gray-300 mt-4 text-sm sm:text-base leading-relaxed">
+                            Velonix Network, karmaşık teknik bariyerleri ortadan kaldırarak herkesin eşit şartlarda dahil olabileceği topluluk destekli bir bulut puan ekosistemidir. Ekosistem içindeki her etkileşim, sosyal görev ve topluluk katkısı şeffaf puan algoritmasıyla değer kazanır.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                        <div class="glass-card rounded-3xl p-6 flex flex-col justify-between">
+                            <div>
+                                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-neon-violet to-neon-purple flex items-center justify-center text-white text-xl mb-5 shadow-lg shadow-neon-purple/30">
+                                    <i class="fa-solid fa-bolt-lightning"></i>
+                                </div>
+                                <h3 class="font-display text-lg font-bold text-white mb-2.5">Günlük Katılım Puanı</h3>
+                                <p class="text-gray-300 text-sm leading-relaxed">
+                                    Herhangi bir cihaz yorgunluğu veya arka plan işlemi olmadan, günlük bulut seansları ve düzenli katılımla kesintisiz VLX Puan biriktirin.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="glass-card rounded-3xl p-6 flex flex-col justify-between">
+                            <div>
+                                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-neon-violet to-neon-purple flex items-center justify-center text-white text-xl mb-5 shadow-lg shadow-neon-purple/30">
+                                    <i class="fa-solid fa-trophy"></i>
+                                </div>
+                                <h3 class="font-display text-lg font-bold text-white mb-2.5">Sosyal Görevler & Etkinlikler</h3>
+                                <p class="text-gray-300 text-sm leading-relaxed">
+                                    Topluluk duyurularına destek vererek, özel kampanyalara ve bilgi yarışmalarına katılarak ekstra bonus puanlar kazanma fırsatı yakalayın.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="glass-card rounded-3xl p-6 flex flex-col justify-between">
+                            <div>
+                                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-neon-violet to-neon-purple flex items-center justify-center text-white text-xl mb-5 shadow-lg shadow-neon-purple/30">
+                                    <i class="fa-solid fa-handshake-angle"></i>
+                                </div>
+                                <h3 class="font-display text-lg font-bold text-white mb-2.5">Referans & Birlikte Büyüme</h3>
+                                <p class="text-gray-300 text-sm leading-relaxed">
+                                    Arkadaşlarınızı Velonix Network ekosistemine davet ederek ağın organik büyümesine katkı sağlayın ve takım puan çarpanlarından yararlanın.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="glass-card rounded-3xl p-6 flex flex-col justify-between">
+                            <div>
+                                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-neon-violet to-neon-purple flex items-center justify-center text-white text-xl mb-5 shadow-lg shadow-neon-purple/30">
+                                    <i class="fa-solid fa-users-gear"></i>
+                                </div>
+                                <h3 class="font-display text-lg font-bold text-white mb-2.5">Topluluk Yönetişimi</h3>
+                                <p class="text-gray-300 text-sm leading-relaxed">
+                                    Velonix ekosisteminin geleceği topluluk tarafından şekillendirilir. Puan sahibi üyeler yeni özellikler ve etkinlik kararlarında söz sahibidir.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 p-5 rounded-3xl bg-cosmic-900/70 border border-neon-purple/25 text-xs sm:text-sm text-gray-300">
+                        <div>
+                            <strong class="text-white block mb-1">Batarya & Cihaz Dostu</strong>
+                            <span>CPU/GPU madenciliği yapmaz, telefonunuzu ısıtmaz ve şarj tüketmez.</span>
+                        </div>
+                        <div>
+                            <strong class="text-white block mb-1">Tamamen Ücretsiz Katılım</strong>
+                            <span>Hiçbir ön ödeme veya yatırım şartı olmadan herkes eşit şartlarda puan toplar.</span>
+                        </div>
+                        <div>
+                            <strong class="text-white block mb-1">Şeffaf & Güvenli Altyapı</strong>
+                            <span>1 Puan = 1 VELONIX standardıyla tüm bakiyeler bulut sunucularında korunur.</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 2. PUAN & DAĞITIM MODELİ BÖLÜMÜ -->
+                <section id="puan-modeli" data-content-section class="hidden">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                        <div class="lg:col-span-5 space-y-5">
+                            <span class="text-xs font-bold tracking-widest uppercase text-neon-glow bg-neon-purple/15 px-3.5 py-1.5 rounded-full border border-neon-purple/30">VLX Puan Ekonomisi</span>
+                            <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">500 Milyon Arz & 250 Milyon Topluluk Dağıtımı</h2>
+                            <p class="text-gray-300 text-sm leading-relaxed">
+                                Velonix Network ekosisteminde toplam <strong class="text-white">500.000.000 VLX (500 Milyon)</strong> sabit arz belirlenmiştir. Bu toplam arzın tam <strong class="text-neon-glow">%50'sine denk gelen 250.000.000 VLX (250 Milyon)</strong> doğrudan topluluk puan dağıtımı ve aktif katılımcı ödülleri için ayrılmıştır.
+                            </p>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div class="bg-cosmic-900/90 p-3.5 rounded-2xl border border-neon-purple/25">
+                                    <div class="text-xs text-gray-400">Toplam Arz</div>
+                                    <div class="font-display font-bold text-base text-white mt-0.5">500.000.000 VLX</div>
+                                </div>
+                                <div class="bg-cosmic-900/90 p-3.5 rounded-2xl border border-neon-glow/40">
+                                    <div class="text-xs text-gray-400">Topluluk Dağıtımı</div>
+                                    <div class="font-display font-bold text-base text-neon-glow mt-0.5">250.000.000 VLX (%50)</div>
+                                </div>
+                            </div>
+
+                            <div class="bg-cosmic-950/90 p-3.5 rounded-2xl border border-neon-glow/35">
+                                <div class="flex items-center justify-between gap-2 bg-cosmic-900 px-3 py-2 rounded-xl border border-neon-purple/25">
+                                    <span id="community-motto" class="text-xs text-neon-light font-medium">Günlük Katılım + Sosyal Görev + Referans = VLX Puan</span>
+                                    <button type="button" onclick="copyCommunityMotto()" class="px-2.5 py-1 rounded-lg bg-neon-purple/30 hover:bg-neon-purple/50 text-white text-xs font-semibold shrink-0 transition cursor-pointer">
+                                        Paylaş
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="lg:col-span-7 bg-cosmic-950/60 p-5 sm:p-7 rounded-3xl border border-neon-purple/25 space-y-3">
+                            <h3 class="font-display text-base font-bold text-white mb-4">500 Milyon VLX Arz Dağılım Planı</h3>
+                            <div class="p-3 rounded-2xl bg-cosmic-900/75 border border-neon-purple/20 flex justify-between text-xs sm:text-sm">
+                                <span class="text-white font-semibold">Topluluk Puan Dağıtımı & Aktif Katılım Havuzu</span>
+                                <span class="font-bold text-neon-glow">250.000.000 VLX (%50)</span>
+                            </div>
+                            <div class="p-3 rounded-2xl bg-cosmic-900/75 border border-neon-purple/20 flex justify-between text-xs sm:text-sm">
+                                <span class="text-white font-semibold">Platform Geliştirme, Sunucu & Altyapı</span>
+                                <span class="font-bold text-fuchsia-300">100.000.000 VLX (%20)</span>
+                            </div>
+                            <div class="p-3 rounded-2xl bg-cosmic-900/75 border border-neon-purple/20 flex justify-between text-xs sm:text-sm">
+                                <span class="text-white font-semibold">Rezerv, Ekip & Stratejik Büyüme Fonu</span>
+                                <span class="font-bold text-cyan-300">70.000.000 VLX (%14)</span>
+                            </div>
+                            <div class="p-3 rounded-2xl bg-cosmic-900/75 border border-neon-purple/20 flex justify-between text-xs sm:text-sm">
+                                <span class="text-white font-semibold">Referans & Davet Elçi Programı</span>
+                                <span class="font-bold text-indigo-300">50.000.000 VLX (%10)</span>
+                            </div>
+                            <div class="p-3 rounded-2xl bg-cosmic-900/75 border border-neon-purple/20 flex justify-between text-xs sm:text-sm">
+                                <span class="text-white font-semibold">Ekosistem & Topluluk Etkinlik Ödülleri</span>
+                                <span class="font-bold text-neon-glow">30.000.000 VLX (%6)</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 3. YOL HARİTASI BÖLÜMÜ -->
+                <section id="yol-haritasi" data-content-section class="hidden">
+                    <div class="text-center max-w-3xl mx-auto mb-10">
+                        <span class="text-xs font-bold tracking-widest uppercase text-neon-glow bg-neon-purple/15 px-3.5 py-1.5 rounded-full border border-neon-purple/30">Stratejik Gelişim Planı</span>
+                        <h2 class="font-display text-3xl font-bold mt-4 text-white">Velonix Network Yol Haritası</h2>
+                        <p class="text-gray-300 mt-3 text-sm leading-relaxed">
+                            Ekosistemimizin kuruluş aşamasından küresel topluluk ve ödül ağına uzanan adım adım gelişim takvimi.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+                        <div class="glass-card rounded-3xl p-6 border-t-4 border-t-green-400">
+                            <span class="px-2.5 py-1 rounded-full bg-green-500/20 text-green-300 text-xs font-bold">FAZ 01 • TAMAMLANDI</span>
+                            <h3 class="font-display text-lg font-bold text-white mt-3 mb-2.5">Kuruluş & Marka Kimliği</h3>
+                            <ul class="space-y-2 text-xs text-gray-300">
+                                <li>• Velonix çekirdek vizyonu ve kurumsal kimlik</li>
+                                <li>• Topluluk destekli puan ekonomisi modeli</li>
+                                <li>• Resmi tanıtım sitesi ve bulut altyapı yayını</li>
+                            </ul>
+                        </div>
+
+                        <div class="glass-card rounded-3xl p-6 border-t-4 border-t-neon-glow">
+                            <span class="px-2.5 py-1 rounded-full bg-neon-purple/30 text-neon-light text-xs font-bold">FAZ 02 • AKTİF</span>
+                            <h3 class="font-display text-lg font-bold text-white mt-3 mb-2.5">Topluluk & Puan Lansmanı</h3>
+                            <ul class="space-y-2 text-xs text-gray-300">
+                                <li>• Google Play Store mobil uygulama yayını</li>
+                                <li>• Günlük bulut seansları ve sosyal görev sistemi</li>
+                                <li>• Erken dönem topluluk elçileri ve davet programı</li>
+                            </ul>
+                        </div>
+
+                        <div class="glass-card rounded-3xl p-6 border-t-4 border-t-neon-purple/50">
+                            <span class="px-2.5 py-1 rounded-full bg-cosmic-800 text-gray-300 text-xs font-bold">FAZ 03 • YAKINDA</span>
+                            <h3 class="font-display text-lg font-bold text-white mt-3 mb-2.5">Yönetişim & Sosyal Ağ</h3>
+                            <ul class="space-y-2 text-xs text-gray-300">
+                                <li>• Topluluk oylama ve karar portalı</li>
+                                <li>• Liderlik tablosu, seviye ve özel rozet ödülleri</li>
+                                <li>• Gelişmiş profil doğrulama ve güvenlik kalkanı</li>
+                            </ul>
+                        </div>
+
+                        <div class="glass-card rounded-3xl p-6 border-t-4 border-t-neon-purple/30">
+                            <span class="px-2.5 py-1 rounded-full bg-cosmic-800 text-gray-300 text-xs font-bold">FAZ 04 • VİZYON</span>
+                            <h3 class="font-display text-lg font-bold text-white mt-3 mb-2.5">Ödül Pazarı & Küresel Ağ</h3>
+                            <ul class="space-y-2 text-xs text-gray-300">
+                                <li>• VLX Puan ile dijital ekosistem ödül mağazası</li>
+                                <li>• Uluslararası marka ve topluluk iş birlikleri</li>
+                                <li>• Topluluk destekli sosyal girişim ve etkinlik fonları</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 4. SIKÇA SORULAN SORULAR BÖLÜMÜ -->
+                <section id="sss" data-content-section class="hidden max-w-4xl mx-auto">
+                    <div class="text-center mb-10">
+                        <span class="text-xs font-bold tracking-widest uppercase text-neon-glow bg-neon-purple/15 px-3.5 py-1.5 rounded-full border border-neon-purple/30">Merak Edilenler</span>
+                        <h2 class="font-display text-3xl font-bold mt-4 text-white">Sıkça Sorulan Sorular</h2>
+                    </div>
+
+                    <div class="space-y-3.5">
+                        <div class="faq-item active glass-card rounded-2xl border border-neon-purple/25 overflow-hidden">
+                            <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 cursor-pointer">
+                                <span class="font-display font-bold text-base text-white">Velonix Network nasıl bir projedir?</span>
+                                <i class="fa-solid fa-chevron-down text-neon-glow faq-icon transition-transform duration-300"></i>
+                            </button>
+                            <div class="faq-answer px-6">
+                                <p class="pb-4 text-sm text-gray-300 leading-relaxed border-t border-neon-purple/15 pt-3">
+                                    Velonix Network, tamamen <strong class="text-white">topluluk destekli ve bulut puan tabanlı</strong> bir dijital ekosistemdir. Kullanıcıların günlük katılımlarını, sosyal görevlerini ve topluluğa sağladıkları katkıları VLX Puan (1 Puan = 1 VELONIX) ile ödüllendirir.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="faq-item glass-card rounded-2xl border border-neon-purple/25 overflow-hidden">
+                            <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 cursor-pointer">
+                                <span class="font-display font-bold text-base text-white">VLX Puan nasıl kazanılır, madencilik yapılır mı?</span>
+                                <i class="fa-solid fa-chevron-down text-neon-glow faq-icon transition-transform duration-300"></i>
+                            </button>
+                            <div class="faq-answer px-6">
+                                <p class="pb-4 text-sm text-gray-300 leading-relaxed border-t border-neon-purple/15 pt-3">
+                                    Velonix Network'te <strong class="text-white">madencilik yoktur</strong> ve cihazınızın işlemcisini (CPU/GPU) yoran hiçbir arka plan işlemi yapılmaz. VLX Puan; günlük bulut seansları, topluluk görevleri, etkinlik katılımları ve arkadaş davetleriyle tamamen ücretsiz kazanılır.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="faq-item glass-card rounded-2xl border border-neon-purple/25 overflow-hidden">
+                            <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 cursor-pointer">
+                                <span class="font-display font-bold text-base text-white">Projeye katılmak için herhangi bir ücret ödemem gerekir mi?</span>
+                                <i class="fa-solid fa-chevron-down text-neon-glow faq-icon transition-transform duration-300"></i>
+                            </button>
+                            <div class="faq-answer px-6">
+                                <p class="pb-4 text-sm text-gray-300 leading-relaxed border-t border-neon-purple/15 pt-3">
+                                    Hayır. Velonix Network topluluk odaklı bir projedir ve katılım tamamen <strong class="text-white">ücretsizdir</strong>. Her kullanıcı eşit şartlarda puan biriktirebilir ve topluluk etkinliklerinden yararlanabilir.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="faq-item glass-card rounded-2xl border border-neon-purple/25 overflow-hidden">
+                            <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 cursor-pointer">
+                                <span class="font-display font-bold text-base text-white">Topluluk duyurularını ve etkinlikleri nasıl takip edebilirim?</span>
+                                <i class="fa-solid fa-chevron-down text-neon-glow faq-icon transition-transform duration-300"></i>
+                            </button>
+                            <div class="faq-answer px-6">
+                                <p class="pb-4 text-sm text-gray-300 leading-relaxed border-t border-neon-purple/15 pt-3">
+                                    Tüm güncel duyurulara, haftalık görevlere ve topluluk oylamalarına sayfanın alt kısmında yer alan resmi <strong class="text-white">Telegram</strong>, <strong class="text-white">Facebook</strong> ve <strong class="text-white">X (Twitter)</strong> kanallarımız üzerinden ulaşabilirsiniz.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- SSS İçinde Kalıcı Hesap Silme Sorusu & Web Formu -->
+                        <div id="faq-hesap-silme" class="faq-item glass-card rounded-2xl border border-red-400/35 overflow-hidden">
+                            <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 cursor-pointer">
+                                <span class="font-display font-bold text-base text-white flex items-center gap-2.5">
+                                    <i class="fa-solid fa-user-xmark text-red-400 text-sm"></i>
+                                    <span>Hesabımı ve verilerimi kalıcı olarak nasıl silebilirim?</span>
+                                </span>
+                                <i class="fa-solid fa-chevron-down text-neon-glow faq-icon transition-transform duration-300"></i>
+                            </button>
+                            <div class="faq-answer px-6 !max-h-none">
+                                <div class="pb-6 pt-4 border-t border-neon-purple/15 space-y-5">
+                                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-gray-300 leading-relaxed">
+                                        <div class="p-4 rounded-2xl bg-cosmic-900/80 border border-neon-purple/20 space-y-2">
+                                            <p><strong class="text-white">1. Uygulama İçinden Anında Silme:</strong> Velonix Network mobil uygulamasında <strong>Profil &gt; Ayarlar &gt; Hesabı Kalıcı Olarak Sil</strong> adımlarını izleyerek hesabınızı tek dokunuşla silebilirsiniz.</p>
+                                            <p><strong class="text-white">2. Kalıcı Olarak Silinen Veriler:</strong> Hesap kimliğiniz (E-posta / Google / Telefon), kullanıcı profiliniz, birikmiş VLX puan bakiyeniz, referans geçmişiniz ve cihaz kayıtlarınız Firebase sunucularımızdan <strong>geri döndürülemez şekilde</strong> silinir.</p>
+                                            <p><strong class="text-white">3. İşlem Süresi & Destek:</strong> Web talepleri en geç <strong>7 iş günü</strong> içinde tamamlanır. E-posta talepleri için: <a href="mailto:support@animanetwork.org?subject=Velonix%20Hesap%20Silme%20Talebi" class="text-neon-glow hover:text-neon-light underline font-medium">support@animanetwork.org</a></p>
+                                        </div>
+
+                                        <div class="p-4 rounded-2xl bg-cosmic-900/80 border border-red-400/25">
+                                            <h4 class="font-display text-sm font-bold text-white mb-1">Web Hesap Silme Talebi Oluştur</h4>
+                                            <p class="text-xs text-gray-400 mb-3">Uygulamaya erişiminiz yoksa kayıtlı e-posta adresinizi veya kullanıcı ID bilginizi girerek talep gönderebilirsiniz.</p>
+
+                                            <form onsubmit="submitAccountDeletion(event)" class="space-y-2.5">
+                                                <input id="delete-account-email" type="text" required placeholder="Kayıtlı E-posta veya Kullanıcı ID *" class="w-full px-3 py-2 rounded-xl bg-cosmic-950/90 border border-neon-purple/35 focus:border-neon-glow focus:outline-none text-xs text-white placeholder-gray-500">
+                                                <textarea id="delete-account-reason" rows="2" placeholder="Silme Nedeni (İsteğe Bağlı)" class="w-full px-3 py-2 rounded-xl bg-cosmic-950/90 border border-neon-purple/35 focus:border-neon-glow focus:outline-none text-xs text-white placeholder-gray-500 resize-none"></textarea>
+                                                <label class="flex items-start gap-2 text-[11px] text-gray-300 cursor-pointer select-none">
+                                                    <input id="delete-account-confirm" type="checkbox" required class="mt-0.5 accent-purple-500">
+                                                    <span>Hesabımın ve tüm VLX puan bakiyemin kalıcı olarak silineceğini onaylıyorum.</span>
+                                                </label>
+                                                <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-red-600 to-neon-violet hover:from-red-500 hover:to-neon-purple text-white font-display font-bold text-xs shadow-lg shadow-red-500/25 transition-all cursor-pointer flex items-center justify-center gap-2">
+                                                    <i class="fa-solid fa-trash-can"></i>
+                                                    <span>Hesap Silme Talebi Gönder</span>
+                                                </button>
+                                            </form>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 5. TÜM POLİTİKALAR & YASAL MERKEZİ (TEKLİ BİRLEŞİK YAPI) -->
+                <section id="politikalar" data-content-section class="hidden space-y-7">
+                    <!-- Şık Yasal Merkez Başlık Kartı -->
+                    <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-cosmic-800/95 via-cosmic-900/95 to-neon-violet/20 border border-neon-glow/35 p-6 sm:p-8">
+                        <div class="absolute -right-12 -top-12 w-48 h-48 rounded-full bg-neon-purple/20 blur-3xl pointer-events-none"></div>
+                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 relative z-10">
+                            <div class="flex items-start sm:items-center gap-4">
+                                <div class="w-13 h-13 p-3.5 rounded-2xl bg-gradient-to-br from-neon-violet to-neon-purple text-white text-xl shadow-[0_0_25px_rgba(157,78,221,0.55)] shrink-0">
+                                    <i class="fa-solid fa-shield-halved"></i>
+                                </div>
+                                <div>
+                                    <div class="inline-flex items-center gap-2 text-[11px] font-bold tracking-widest uppercase text-neon-glow mb-1">
+                                        <span>Şeffaflık & Güvenlik Merkezi</span>
+                                    </div>
+                                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">Politikalar & Yasal Bilgilendirme</h2>
+                                    <p class="text-xs sm:text-sm text-gray-300 mt-1">Gizlilik, kullanım şartları, veri güvenliği, sorumluluk reddi ve hesap silme işlemleri tek merkezde.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2 self-start md:self-center px-3.5 py-2 rounded-full bg-cosmic-950/80 border border-neon-purple/35 text-xs text-neon-light font-medium shrink-0">
+                                <i class="fa-solid fa-circle-check text-emerald-400"></i>
+                                <span>Google Play Uyumlu</span>
+                            </div>
+                        </div>
+
+                        <!-- Şık Hap (Pill) Sekme Geçiş Çubuğu -->
+                        <div class="flex flex-wrap items-center gap-2 mt-6 pt-5 border-t border-neon-purple/20 relative z-10">
+                            <button type="button" data-policy-tab="all" onclick="filterPolicyTab('all')" class="policy-filter-btn px-4 py-2 rounded-full bg-gradient-to-r from-neon-violet to-neon-purple border border-neon-glow text-white text-xs font-bold shadow-[0_0_18px_rgba(157,78,221,0.45)] transition-all cursor-pointer flex items-center gap-1.5">
+                                <i class="fa-solid fa-layer-group text-[11px]"></i>
+                                <span>Tümü</span>
+                            </button>
+                            <button type="button" data-policy-tab="gizlilik" onclick="filterPolicyTab('gizlilik')" class="policy-filter-btn px-4 py-2 rounded-full bg-cosmic-950/80 hover:bg-neon-purple/20 border border-neon-purple/30 text-gray-300 hover:text-white text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5">
+                                <i class="fa-solid fa-shield-halved text-neon-glow text-[11px]"></i>
+                                <span>Gizlilik & Şartlar</span>
+                            </button>
+                            <button type="button" data-policy-tab="veri" onclick="filterPolicyTab('veri')" class="policy-filter-btn px-4 py-2 rounded-full bg-cosmic-950/80 hover:bg-neon-purple/20 border border-neon-purple/30 text-gray-300 hover:text-white text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5">
+                                <i class="fa-solid fa-database text-neon-glow text-[11px]"></i>
+                                <span>Veri Politikası</span>
+                            </button>
+                            <button type="button" data-policy-tab="sorumluluk" onclick="filterPolicyTab('sorumluluk')" class="policy-filter-btn px-4 py-2 rounded-full bg-cosmic-950/80 hover:bg-neon-purple/20 border border-neon-purple/30 text-gray-300 hover:text-white text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5">
+                                <i class="fa-solid fa-scale-balanced text-neon-glow text-[11px]"></i>
+                                <span>Sorumluluk Reddi</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- A) GİZLİLİK POLİTİKASI & KULLANIM ŞARTLARI -->
+                    <div data-policy-block="gizlilik" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <div class="glass-card rounded-3xl p-6 sm:p-7 border border-neon-purple/30">
+                            <div class="flex items-center gap-3.5 mb-4 pb-3.5 border-b border-neon-purple/20">
+                                <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-neon-violet to-neon-purple flex items-center justify-center text-white text-base shadow-lg shadow-neon-purple/30 shrink-0">
+                                    <i class="fa-solid fa-shield-halved"></i>
+                                </div>
+                                <h3 class="font-display text-lg sm:text-xl font-bold text-white">Gizlilik Politikası (Privacy Policy)</h3>
+                            </div>
+
+                            <div class="space-y-3 text-sm text-gray-300 leading-relaxed">
+                                <div class="p-3.5 rounded-2xl bg-cosmic-900/75 border border-neon-purple/20">
+                                    <p><strong class="text-white">1. Puan Tabanlı Bulut Ödül Sistemi (1 Puan = 1 VELONIX):</strong> Velonix Network, cihazınızın işlemcisini (CPU/GPU) arka planda kripto para madenciliği için kullanmaz. Tüm seanslar yalnızca bulut tabanlı puan (1 Puan = 1 VELONIX) ve topluluk sadakat hesaplamasıdır.</p>
+                                </div>
+                                <div class="p-3.5 rounded-2xl bg-cosmic-900/75 border border-neon-purple/20">
+                                    <p><strong class="text-white">2. Toplanan Veriler:</strong> Yalnızca hesap kimliğiniz (E-posta / Google / Telefon), güvenlik cihaz tanımlayıcısı (çoklu hesap suistimalini önlemek için), puan bakiyesi ve referans bağlantılarınız şifreli Firebase sunucularında saklanır.</p>
+                                </div>
+                                <div class="p-3.5 rounded-2xl bg-cosmic-900/75 border border-neon-purple/20">
+                                    <p><strong class="text-white">3. Reklam Hizmetleri & Yaş Sınırı:</strong> Uygulama içi reklamlar Google AdMob üzerinden sunulur (<a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" class="text-neon-glow hover:text-neon-light underline">policies.google.com/privacy</a>). Uygulama 13 yaş altına yönelik değildir ve verileriniz satılmaz.</p>
+                                </div>
+                                <div class="p-3.5 rounded-2xl bg-cosmic-900/75 border border-neon-purple/20">
+                                    <p><strong class="text-white">4. Kalıcı Hesap Silme:</strong> Hesabınızı ve ilişkili tüm verilerinizi istediğiniz zaman Ayarlar &gt; Hesabı Kalıcı Olarak Sil bölümünden anında silebilirsiniz.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="glass-card rounded-3xl p-6 sm:p-7 border border-neon-purple/30">
+                            <div class="flex items-center gap-3.5 mb-4 pb-3.5 border-b border-neon-purple/20">
+                                <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-neon-violet to-neon-purple flex items-center justify-center text-white text-base shadow-lg shadow-neon-purple/30 shrink-0">
+                                    <i class="fa-solid fa-file-contract"></i>
+                                </div>
+                                <h3 class="font-display text-lg sm:text-xl font-bold text-white">Kullanım Şartları (Terms of Use)</h3>
+                            </div>
+
+                            <div class="space-y-3 text-sm text-gray-300 leading-relaxed">
+                                <div class="p-3.5 rounded-2xl bg-cosmic-900/75 border border-neon-purple/20">
+                                    <p><strong class="text-white">1. Hizmet Tanımı (1 Puan = 1 VELONIX):</strong> Velonix Network puanları bulut tabanlı topluluk sadakat sistemidir ve her 1 Puan = 1 VELONIX birimidir. Uygulama içi puanlar nakit para, yatırım tavsiyesi veya finansal getiri taahhüdü değildir.</p>
+                                </div>
+                                <div class="p-3.5 rounded-2xl bg-cosmic-900/75 border border-neon-purple/20">
+                                    <p><strong class="text-white">2. Tek Cihaz Tek Hesap Kuralı:</strong> Çoklu sahte hesap, bot, otomasyon veya sahte referans kullanımı yasaktır; güvenlik ihlali tespit edilen hesaplar askıya alınabilir.</p>
+                                </div>
+                                <div class="p-3.5 rounded-2xl bg-cosmic-900/75 border border-neon-purple/20">
+                                    <p><strong class="text-white">3. Hesap Güvenliği & Google Play Bildirimi:</strong> Yerel kurtarma cümlesi ve hesap güvenliği tercihleri kullanıcı sorumluluğundadır. Google LLC uygulama desteğinden sorumlu değildir.</p>
+                                </div>
+                                <div class="p-3.5 rounded-2xl bg-cosmic-900/75 border border-neon-purple/20">
+                                    <p><strong class="text-white">4. İletişim:</strong> Yasal sorularınız ve destek talepleriniz için: <a href="mailto:support@animanetwork.org" class="text-neon-glow hover:text-neon-light underline font-medium">support@animanetwork.org</a></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- B) VERİ POLİTİKASI & SORUMLULUK REDDİ POLİTİKASI -->
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <div data-policy-block="veri" class="glass-card rounded-3xl p-6 sm:p-7 border border-neon-purple/30">
+                            <div class="flex items-center gap-3.5 mb-4 pb-3.5 border-b border-neon-purple/20">
+                                <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-neon-violet to-neon-purple flex items-center justify-center text-white text-base shadow-lg shadow-neon-purple/30 shrink-0">
+                                    <i class="fa-solid fa-database"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-display text-lg sm:text-xl font-bold text-white">Veri Politikası (Data Policy)</h3>
+                                    <p class="text-[11px] text-gray-400">Google Play Veri Güvenliği ve KVKK / GDPR Uyum Beyanı</p>
+                                </div>
+                            </div>
+
+                            <div class="space-y-3 text-sm text-gray-300 leading-relaxed">
+                                <div class="p-3.5 rounded-2xl bg-cosmic-900/75 border border-neon-purple/20">
+                                    <p><strong class="text-white">1. Veri İşleme Amacı:</strong> Kullanıcı verileri yalnızca hesap doğrulama, bulut tabanlı VLX puan bakiyesinin korunması, referans ödüllerinin hesaplanması ve spam/bot faaliyetlerinin engellenmesi amacıyla işlenir.</p>
+                                </div>
+                                <div class="p-3.5 rounded-2xl bg-cosmic-900/75 border border-neon-purple/20">
+                                    <p><strong class="text-white">2. Şifreleme & Saklama Altyapısı:</strong> Tüm veri aktarımları TLS/HTTPS protokolü ile şifrelenir. Hesap kayıtları Google Firebase güvenlik kuralları altında izole edilmiş sunucularda muhafaza edilir.</p>
+                                </div>
+                                <div class="p-3.5 rounded-2xl bg-cosmic-900/75 border border-neon-purple/20">
+                                    <p><strong class="text-white">3. Üçüncü Taraf Paylaşımı:</strong> Velonix Network kullanıcı verilerini hiçbir koşulda üçüncü taraf pazarlama şirketlerine satmaz veya kiralamaz. Yalnızca reklam gösterimi için Google AdMob SDK kullanılır.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div data-policy-block="sorumluluk" class="glass-card rounded-3xl p-6 sm:p-7 border border-neon-purple/30">
+                            <div class="flex items-center gap-3.5 mb-4 pb-3.5 border-b border-neon-purple/20">
+                                <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-neon-violet to-neon-purple flex items-center justify-center text-white text-base shadow-lg shadow-neon-purple/30 shrink-0">
+                                    <i class="fa-solid fa-scale-balanced"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-display text-lg sm:text-xl font-bold text-white">Sorumluluk Reddi Politikası (Disclaimer)</h3>
+                                    <p class="text-[11px] text-gray-400">Yasal Uyarı, Finansal Bağımsızlık ve Hizmet Sınırları</p>
+                                </div>
+                            </div>
+
+                            <div class="space-y-3 text-sm text-gray-300 leading-relaxed">
+                                <div class="p-3.5 rounded-2xl bg-cosmic-900/75 border border-neon-purple/20">
+                                    <p><strong class="text-white">1. Yatırım Tavsiyesi Değildir:</strong> Platformda yer alan hiçbir bilgi, duyuru, yol haritası veya puan verisi yatırım tavsiyesi, finansal danışmanlık veya kazanç garantisi niteliği taşımaz.</p>
+                                </div>
+                                <div class="p-3.5 rounded-2xl bg-cosmic-900/75 border border-neon-purple/20">
+                                    <p><strong class="text-white">2. Puan Niteliği (1 Puan = 1 VELONIX):</strong> Kazanılan VLX puanları yalnızca bulut tabanlı topluluk sadakat birimleridir; nakit karşılığı veya borsa listeleme taahhüdü verilmemektedir.</p>
+                                </div>
+                                <div class="p-3.5 rounded-2xl bg-cosmic-900/75 border border-neon-purple/20">
+                                    <p><strong class="text-white">3. Teknik Kesintiler & Güvenlik:</strong> Sunucu bakımı veya mücbir sebeplerden doğabilecek geçici kesintilerden platform sorumlu tutulamaz; resmi ekibimiz hiçbir zaman şifre talep etmez.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <!-- ALT BİLGİ (FOOTER - Sadeleştirilmiş Tek Merkezli Butonlar) -->
+    <footer class="relative z-10 bg-cosmic-950/90 border-t border-neon-purple/25 py-7 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-5">
+            <!-- Sosyal Medya Bağlantıları -->
+            <div class="flex flex-col items-center lg:items-start gap-2">
+                <div class="flex flex-wrap items-center justify-center gap-3">
+                    <a href="https://t.me/velonixnetwork" target="_blank" rel="noopener noreferrer" aria-label="Velonix Network Telegram" class="group glass-card px-3.5 py-2 rounded-xl border border-neon-purple/35 hover:border-neon-glow flex items-center gap-2 text-xs font-semibold text-white transition-all duration-300">
+                        <svg class="w-4 h-4 text-[#38bdf8]" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+                        <span>Telegram</span>
+                    </a>
+
+                    <a href="https://facebook.com/velonixnetwork" target="_blank" rel="noopener noreferrer" aria-label="Velonix Network Facebook" class="group glass-card px-3.5 py-2 rounded-xl border border-neon-purple/35 hover:border-neon-glow flex items-center gap-2 text-xs font-semibold text-white transition-all duration-300">
+                        <svg class="w-4 h-4 text-[#60a5fa]" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                        <span>Facebook</span>
+                    </a>
+
+                    <a href="https://x.com/velonixnetwork" target="_blank" rel="noopener noreferrer" aria-label="Velonix Network Twitter X" class="group glass-card px-3.5 py-2 rounded-xl border border-neon-purple/35 hover:border-neon-glow flex items-center gap-2 text-xs font-semibold text-white transition-all duration-300">
+                        <svg class="w-4 h-4 text-neon-light" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                        <span>Twitter (X)</span>
+                    </a>
+                </div>
+                <span class="text-[11px] font-medium tracking-wider uppercase text-neon-light/80 pl-1">Sosyal Medya Platformlarımız</span>
+            </div>
+
+            <!-- Alt Bilgi Linkli Butonları -->
+            <div class="flex flex-wrap items-center justify-center gap-2.5 text-xs">
+                <a href="#hakkinda" onclick="openSection('hakkinda', event)" class="px-3.5 py-2 rounded-xl bg-cosmic-800/90 hover:bg-neon-purple/25 border border-neon-purple/35 hover:border-neon-glow text-neon-light hover:text-white font-semibold transition-all cursor-pointer">Hakkında</a>
+                <a href="#puan-modeli" onclick="openSection('puan-modeli', event)" class="px-3.5 py-2 rounded-xl bg-cosmic-800/90 hover:bg-neon-purple/25 border border-neon-purple/35 hover:border-neon-glow text-neon-light hover:text-white font-semibold transition-all cursor-pointer">Puan & Dağıtım</a>
+                <a href="#yol-haritasi" onclick="openSection('yol-haritasi', event)" class="px-3.5 py-2 rounded-xl bg-cosmic-800/90 hover:bg-neon-purple/25 border border-neon-purple/35 hover:border-neon-glow text-neon-light hover:text-white font-semibold transition-all cursor-pointer">Yol Haritası</a>
+                <a href="#sss" onclick="openSection('sss', event)" class="px-3.5 py-2 rounded-xl bg-cosmic-800/90 hover:bg-neon-purple/25 border border-neon-purple/35 hover:border-neon-glow text-neon-light hover:text-white font-semibold transition-all cursor-pointer">SSS</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT: HTML5 CANVAS AĞ ANİMASYONU & ETKİLEŞİMLİ TANITIM BİLEŞENLERİ -->
+    <script>
+        /* ==========================================================================
+           1. HTML5 CANVAS: NEON MOR NEURAL / BLOCKCHAIN NODE NETWORK ARKA PLANI
+           ========================================================================== */
+        const canvas = document.getElementById('network-canvas');
+        const ctx = canvas.getContext('2d');
+
+        let width, height;
+        let particles = [];
+        let mouse = { x: null, y: null, radius: 160 };
+
+        function resizeCanvas() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+            initParticles();
+        }
+
+        window.addEventListener('resize', resizeCanvas);
+        window.addEventListener('mousemove', (e) => {
+            mouse.x = e.clientX;
+            mouse.y = e.clientY;
+        });
+        window.addEventListener('mouseout', () => {
+            mouse.x = null;
+            mouse.y = null;
+        });
+
+        class NodeParticle {
+            constructor() {
+                this.x = Math.random() * width;
+                this.y = Math.random() * height;
+                this.vx = (Math.random() - 0.5) * 0.65;
+                this.vy = (Math.random() - 0.5) * 0.65;
+                this.radius = Math.random() * 2.2 + 1.2;
+                this.pulsePhase = Math.random() * Math.PI * 2;
+                const colors = ['#9d4edd', '#c77dff', '#e0aaff', '#7b2cbf'];
+                this.color = colors[Math.floor(Math.random() * colors.length)];
+            }
+
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+                this.pulsePhase += 0.03;
+
+                if (this.x < 0 || this.x > width) this.vx *= -1;
+                if (this.y < 0 || this.y > height) this.vy *= -1;
+
+                if (mouse.x !== null && mouse.y !== null) {
+                    const dx = mouse.x - this.x;
+                    const dy = mouse.y - this.y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+                    if (dist < mouse.radius) {
+                        const force = (mouse.radius - dist) / mouse.radius;
+                        this.x -= (dx / dist) * force * 1.2;
+                        this.y -= (dy / dist) * force * 1.2;
+                    }
+                }
+            }
+
+            draw() {
+                const dynamicRadius = this.radius + Math.sin(this.pulsePhase) * 0.6;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, Math.max(0.8, dynamicRadius), 0, Math.PI * 2);
+                ctx.fillStyle = this.color;
+                ctx.shadowBlur = 12;
+                ctx.shadowColor = '#c77dff';
+                ctx.fill();
+                ctx.shadowBlur = 0;
+            }
+        }
+
+        function initParticles() {
+            particles = [];
+            const count = Math.min(95, Math.floor((width * height) / 14500));
+            for (let i = 0; i < count; i++) {
+                particles.push(new NodeParticle());
+            }
+        }
+
+        function animateNetwork() {
+            ctx.clearRect(0, 0, width, height);
+
+            const maxDist = width < 768 ? 115 : 155;
+            for (let i = 0; i < particles.length; i++) {
+                particles[i].update();
+                particles[i].draw();
+
+                for (let j = i + 1; j < particles.length; j++) {
+                    const dx = particles[i].x - particles[j].x;
+                    const dy = particles[i].y - particles[j].y;
+                    const distance = Math.sqrt(dx * dx + dy * dy);
+
+                    if (distance < maxDist) {
+                        const opacity = (1 - distance / maxDist) * 0.42;
+                        ctx.beginPath();
+                        ctx.strokeStyle = `rgba(199, 125, 255, ${opacity})`;
+                        ctx.lineWidth = 0.9;
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        ctx.stroke();
+                    }
+                }
+
+                if (mouse.x !== null && mouse.y !== null) {
+                    const dxMouse = particles[i].x - mouse.x;
+                    const dyMouse = particles[i].y - mouse.y;
+                    const distMouse = Math.sqrt(dxMouse * dxMouse + dyMouse * dyMouse);
+                    if (distMouse < mouse.radius) {
+                        const opacity = (1 - distMouse / mouse.radius) * 0.65;
+                        ctx.beginPath();
+                        ctx.strokeStyle = `rgba(224, 170, 255, ${opacity})`;
+                        ctx.lineWidth = 1.2;
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(mouse.x, mouse.y);
+                        ctx.stroke();
+                    }
+                }
+            }
+
+            requestAnimationFrame(animateNetwork);
+        }
+
+        /* ==========================================================================
+           2. BİLDİRİM (TOAST) SİSTEMİ
+           ========================================================================== */
+        function showToast(title, message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            
+            const iconMap = {
+                success: '<i class="fa-solid fa-circle-check text-green-400 text-lg"></i>',
+                purple: '<i class="fa-solid fa-sparkles text-neon-glow text-lg"></i>',
+                info: '<i class="fa-solid fa-circle-info text-neon-light text-lg"></i>'
+            };
+
+            toast.className = 'pointer-events-auto glass-card rounded-2xl p-4 border border-neon-glow/45 shadow-2xl max-w-sm flex items-start gap-3 transform transition-all duration-300 translate-y-4 opacity-0';
+            toast.innerHTML = `
+                <div class="mt-0.5">${iconMap[type] || iconMap.info}</div>
+                <div class="flex-1">
+                    <div class="font-bold text-sm text-white">${title}</div>
+                    <div class="text-xs text-gray-300 mt-0.5 leading-relaxed">${message}</div>
+                </div>
+            `;
+
+            container.appendChild(toast);
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-4', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3800);
+        }
+
+        /* ==========================================================================
+           3. TOPLULUK MOTTOSU PAYLAŞIMI, SSS & MOBİL MENÜ
+           ========================================================================== */
+        function handlePlayStoreClick(event) {
+            showToast('Google Play Store', 'Velonix Network Android uygulaması mağaza sayfasına yönlendiriliyorsunuz...', 'purple');
+        }
+
+        function copyCommunityMotto() {
+            const mottoText = "Velonix Network - Topluluğun Gücüyle Büyüyen Puan Ekosistemi! (" + document.getElementById('community-motto').textContent + ")";
+            const tempInput = document.createElement('input');
+            tempInput.value = mottoText;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            showToast('Davet Metni Kopyalandı', 'Velonix Network topluluk vizyonu panoya kopyalandı.', 'success');
+        }
+
+        function toggleFaq(buttonEl) {
+            const item = buttonEl.closest('.faq-item');
+            const isAlreadyActive = item.classList.contains('active');
+
+            document.querySelectorAll('.faq-item').forEach(el => el.classList.remove('active'));
+
+            if (!isAlreadyActive) {
+                item.classList.add('active');
+            }
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        function submitAccountDeletion(event) {
+            event.preventDefault();
+            const emailInput = document.getElementById('delete-account-email');
+            const reasonInput = document.getElementById('delete-account-reason');
+            const confirmCheckbox = document.getElementById('delete-account-confirm');
+
+            const accountValue = emailInput.value.trim();
+            if (!accountValue || !confirmCheckbox.checked) return;
+
+            showToast(
+                'Hesap Silme Talebi Alındı',
+                `${accountValue} hesabı için kalıcı silme talebiniz oluşturuldu. İşlem en geç 7 iş günü içinde tamamlanacaktır.`,
+                'success'
+            );
+
+            emailInput.value = '';
+            reasonInput.value = '';
+            confirmCheckbox.checked = false;
+        }
+
+        /* ==========================================================================
+           4. İLGİLİ BUTONLARLA / LİNKLERLE METİN BÖLÜMLERİNİ MODAL OLARAK AÇMA
+           ========================================================================== */
+        let activeSectionId = 'ana-sayfa';
+
+        const sectionTitles = {
+            'hakkinda': 'HAKKINDA & EKOSİSTEM',
+            'puan-modeli': 'PUAN & DAĞITIM MODELİ',
+            'yol-haritasi': 'VELONIX NETWORK YOL HARİTASI',
+            'sss': 'SIKÇA SORULAN SORULAR',
+            'politikalar': 'POLİTİKALAR & YASAL BİLGİLENDİRME'
+        };
+
+        const legacyPolicyAliases = {
+            'gizlilik-politikasi': 'gizlilik',
+            'veri-politikasi': 'veri',
+            'sorumluluk-reddi': 'sorumluluk'
+        };
+
+        function filterPolicyTab(tabKey) {
+            document.querySelectorAll('[data-policy-block]').forEach(block => {
+                if (tabKey === 'all' || block.getAttribute('data-policy-block') === tabKey) {
+                    block.classList.remove('hidden');
+                } else {
+                    block.classList.add('hidden');
+                }
+            });
+
+            document.querySelectorAll('.policy-filter-btn').forEach(btn => {
+                const isSelected = btn.getAttribute('data-policy-tab') === tabKey;
+                if (isSelected) {
+                    btn.classList.add('bg-gradient-to-r', 'from-neon-violet', 'to-neon-purple', 'border-neon-glow', 'text-white', 'font-bold', 'shadow-[0_0_18px_rgba(157,78,221,0.45)]');
+                    btn.classList.remove('bg-cosmic-950/80', 'text-gray-300');
+                } else {
+                    btn.classList.remove('bg-gradient-to-r', 'from-neon-violet', 'to-neon-purple', 'border-neon-glow', 'text-white', 'font-bold', 'shadow-[0_0_18px_rgba(157,78,221,0.45)]');
+                    btn.classList.add('bg-cosmic-950/80', 'text-gray-300');
+                }
+            });
+        }
+
+        function openSection(sectionId, event) {
+            if (event) event.preventDefault();
+
+            let normalizedId = sectionId;
+            let policyFilter = 'all';
+            let openAccountDeletionFaq = false;
+
+            if (sectionId === 'hesap-silme') {
+                normalizedId = 'sss';
+                openAccountDeletionFaq = true;
+            } else if (legacyPolicyAliases[sectionId]) {
+                normalizedId = 'politikalar';
+                policyFilter = legacyPolicyAliases[sectionId];
+            }
+
+            const modal = document.getElementById('section-modal');
+            const badge = document.getElementById('modal-section-badge');
+            const allSections = document.querySelectorAll('[data-content-section]');
+            const targetSection = document.getElementById(normalizedId);
+
+            const shouldCloseOnly = (normalizedId === 'ana-sayfa') || (activeSectionId === normalizedId && !legacyPolicyAliases[sectionId] && !openAccountDeletionFaq);
+
+            allSections.forEach(sec => {
+                sec.classList.add('hidden');
+                sec.classList.remove('section-reveal');
+            });
+
+            if (shouldCloseOnly) {
+                modal.classList.add('hidden');
+                document.body.style.overflow = '';
+                activeSectionId = 'ana-sayfa';
+                updateActiveButtons('ana-sayfa');
+                if (window.location.hash) {
+                    history.replaceState(null, '', window.location.pathname + window.location.search);
+                }
+                return;
+            }
+
+            if (targetSection) {
+                if (normalizedId === 'politikalar') {
+                    filterPolicyTab(policyFilter);
+                }
+
+                modal.classList.remove('hidden');
+                modal.scrollTop = 0;
+                document.body.style.overflow = 'hidden';
+                badge.textContent = sectionTitles[normalizedId] || 'VELONIX NETWORK';
+
+                targetSection.classList.remove('hidden');
+                void targetSection.offsetWidth;
+                targetSection.classList.add('section-reveal');
+                activeSectionId = normalizedId;
+                updateActiveButtons(normalizedId);
+                history.replaceState(null, '', '#' + sectionId);
+
+                if (openAccountDeletionFaq) {
+                    document.querySelectorAll('.faq-item').forEach(el => el.classList.remove('active'));
+                    const deletionFaq = document.getElementById('faq-hesap-silme');
+                    if (deletionFaq) {
+                        deletionFaq.classList.add('active');
+                        setTimeout(() => deletionFaq.scrollIntoView({ behavior: 'smooth', block: 'center' }), 100);
+                    }
+                }
+            }
+        }
+
+        document.getElementById('section-modal').addEventListener('click', function (e) {
+            if (e.target === this) {
+                openSection('ana-sayfa');
+            }
+        });
+
+        function updateActiveButtons(currentId) {
+            document.querySelectorAll('.nav-tab-btn').forEach(btn => {
+                const target = btn.getAttribute('data-nav');
+                if (target === currentId) {
+                    btn.classList.add('text-neon-glow', 'font-semibold');
+                    btn.classList.remove('text-gray-200');
+                } else {
+                    btn.classList.remove('text-neon-glow', 'font-semibold');
+                }
+            });
+        }
+
+        window.onload = function () {
+            resizeCanvas();
+            animateNetwork();
+
+            const currentHash = window.location.hash.replace('#', '');
+            if (currentHash && (document.getElementById(currentHash) || legacyPolicyAliases[currentHash] || currentHash === 'hesap-silme')) {
+                openSection(currentHash);
+            }
+        };
+
+        window.addEventListener('hashchange', function () {
+            const currentHash = window.location.hash.replace('#', '');
+            if (currentHash && (document.getElementById(currentHash) || legacyPolicyAliases[currentHash] || currentHash === 'hesap-silme')) {
+                openSection(currentHash);
+            }
+        });
+    </script>
+    <!-- Vercel Web Analytics -->
+    <script>
+      window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+    </script>
+    <script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>
